@@ -37,3 +37,10 @@ _orig_text = Fig.text
 def _text(self, x, y, s, size, fill='#111', anchor='la', bold=False, serif=False):
     return _orig_text(self, x, y, s.replace('≒','≈'), size, fill, anchor, bold, serif)
 Fig.text = _text
+
+def chip(f,x,y,s,size,fill,fg='#fff',padx=18,pady=8,r=10,bold=True,anchor='l',outline=None,width=0):
+    w=f.tw(s,size,bold)+padx*2; h=size+pady*2
+    x0=x if anchor=='l' else (x-w if anchor=='r' else x-w/2)
+    f.rect(x0,y,x0+w,y+h,fill=fill,r=r,outline=outline,width=width)
+    f.text(x0+w/2,y+h/2,s,size,fg,'mm',bold=bold)
+    return x0+w
