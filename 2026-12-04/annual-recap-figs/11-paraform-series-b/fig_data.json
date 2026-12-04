@@ -1,0 +1,93 @@
+{
+ "fig1": {
+  "title": "累計調達額6,500万ドルの内訳\n（Series A前500万・Series A 2,000万・Series B推定4,000万ドル）",
+  "total": "累計 6,500万ドル（Series B発表後）",
+  "parts": [
+   {
+    "v": 5,
+    "name": "Series A前",
+    "amt": "500万ドル",
+    "calc": "筆者計算: 2,500万 − 2,000万",
+    "kind": "solid"
+   },
+   {
+    "v": 20,
+    "name": "Series A",
+    "amt": "2,000万ドル",
+    "calc": "2025年6月24日の発表",
+    "kind": "solid"
+   },
+   {
+    "v": 40,
+    "name": "Series B（推定）",
+    "amt": "4,000万ドル",
+    "calc": "筆者推定: 6,500万 − 2,500万",
+    "kind": "est"
+   }
+  ],
+  "cum_a": "Series A後の累計\n2,500万ドル",
+  "callout": "「6,500万ドル」は累計調達額。Series B単体の額ではない",
+  "notes": [
+   "Series B 4,000万ドルは累計額の差し引きによる筆者推定。会社発表にラウンド単体の額の記載はない",
+   "推定は、2025年6月〜2026年3月にほかの調達がなかったと仮定した数字"
+  ],
+  "check": [
+   "6,500万ドル",
+   "500万ドル",
+   "2,000万ドル",
+   "4,000万ドル",
+   "2,500万ドル",
+   "Series B 4,000万ドルは累計額の差し引きによる筆者推定。会社発表にラウンド単体の額の記載はない",
+   "2025年6月〜2026年3月にほかの調達がなかったと仮定した"
+  ]
+ },
+ "fig2": {
+  "title": "リクルーターの累計収入・支払額の推移（2,600万→5,000万超→7,200万ドル超）",
+  "bars": [
+   {
+    "date": "2025-06-24",
+    "dlabel": "2025年6月24日",
+    "ev": "Series A発表",
+    "txt": "2,600万ドル",
+    "v": 26,
+    "over": false,
+    "quote": "helped recruiters make $26M",
+    "verb": "make"
+   },
+   {
+    "date": "2026-03-18",
+    "dlabel": "2026年3月18日",
+    "ev": "Series B発表",
+    "txt": "5,000万ドル超",
+    "v": 50,
+    "over": true,
+    "quote": "recruiters have earned over $50 million",
+    "verb": "earned"
+   },
+   {
+    "date": "2026-08-05",
+    "dlabel": "2026年8月5日",
+    "ev": "Hiring Intelligence発表",
+    "txt": "7,200万ドル超",
+    "v": 72,
+    "over": true,
+    "quote": "we've paid out over $72M in earnings",
+    "verb": "paid out"
+   }
+  ],
+  "quote_head": "各時点の会社発表の表現",
+  "notes": [
+   "各時点の会社発表の表現による。定義は完全には一致しない（make／earned／paid out）",
+   "横軸は日付の間隔に合わせている。「超」の棒は下限を示し、上端を点線で開いてある"
+  ],
+  "check": [
+   "2,600万ドル",
+   "5,000万ドル超",
+   "7,200万ドル超",
+   "helped recruiters make $26M",
+   "recruiters have earned over $50 million",
+   "we've paid out over $72M in earnings",
+   "各時点の会社発表の表現による。定義は完全には一致しない"
+  ]
+ }
+}

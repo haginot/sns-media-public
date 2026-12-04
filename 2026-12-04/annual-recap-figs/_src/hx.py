@@ -1,0 +1,34 @@
+from figlib import *
+def title(f,s,x=70,y=44,size=44,color='#111',serif=False,maxw=1860,lh=1.25):
+    return f.para(x,y,s,size,maxw,color,lh=lh,bold=True,serif=serif)
+def notes(f,lines,x,y,size=28,maxw=1860,color='#333',lh=1.38,mark='※'):
+    for l in lines: y=f.para(x,y,mark+l,size,maxw,color,lh=lh)+4
+    return y
+def fmt(v,dec=0):
+    return f'{v:,.{dec}f}'
+def sign(v,dec=1):
+    return ('＋' if v>0 else '−' if v<0 else '')+f'{abs(v):.{dec}f}'
+
+import re as _re
+_ASC=_re.compile(r"[0-9A-Za-z,.%+−/:÷×＋＝\-]+")
+_NOEND=set('（「『〈([')
+_NOSTART=set('。、）」』〉)]，．！？・：；')
+def _wrap(self, s, size, maxw, bold=False, serif=False):
+    lines=[]
+    for para in s.split('\n'):
+        units=[]; i=0
+        while i<len(para):
+            m=_ASC.match(para,i)
+            if m: units.append(m.group()); i=m.end()
+            else: units.append(para[i]); i+=1
+        cur=''
+        for u in units:
+            if cur and self.tw(cur+u,size,bold,serif)>maxw and not (u[0] in _NOSTART):
+                # avoid leaving an opener at line end
+                if cur[-1] in _NOEND:
+                    pass
+                lines.append(cur); cur=u
+            else: cur+=u
+        lines.append(cur)
+    return lines
+Fig.wrap=_wrap
