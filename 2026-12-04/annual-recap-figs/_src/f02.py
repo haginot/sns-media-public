@@ -31,8 +31,10 @@ def fig1(D):
     f.dash(xr,top-40,xr,bot,INK,4,16,10)
     f.text(xr,top-48,D['ref_label'],36,INK,'ms',bold=True)
     # upside arrow
-    f.text(x0,bot+80,D['upside'],32,'#333')
-    f.text(70,bot+130,D['calc'],32,INK,bold=True)
+    f.text(70,bot+70,D['upside'],30,'#333')
+    f.text(70,bot+112,D['calc'],32,INK,bold=True)
+    if D.get('frame'):
+        f.text(70,bot+154,D['frame'],30,'#333')
     f.source(D['source'])
     return f
 def fig2(D):

@@ -9,8 +9,20 @@ def fig1(D):
     def lane(y,L,col,fillc,txtc,n):
         f.rect(70,y,1930,y+360,fill='#fff',outline=col,width=4)
         f.text(100,y+20,L['tag'],42,col,bold=True)
-        f.rect(1640,y+16,1900,y+76,fill=col); f.text(1770,y+46,L['badge'],38,'#fff','mm',bold=True)
-        by=y+100; bh=240
+        badge=L['badge']
+        # badge sits on the header row, to the right of the lane title
+        tx=100+f.tw(L['tag'],42,True)+20
+        if '（' in badge and len(badge)>12:
+            a,b=badge.split('（',1); b='（'+b
+            badgew=max(f.tw(a,30,True),f.tw(b,28,True))+32
+            f.rect(tx,y+12,tx+badgew,y+80,fill=col)
+            f.text(tx+badgew/2,y+22,a,30,'#fff','ma',bold=True)
+            f.text(tx+badgew/2,y+50,b,28,'#fff','ma')
+        else:
+            badgew=f.tw(badge,30,True)+32
+            f.rect(tx,y+20,tx+badgew,y+68,fill=col)
+            f.text(tx+badgew/2,y+44,badge,30,'#fff','mm',bold=True)
+        by=y+124; bh=214
         for i,t in enumerate(L['boxes']):
             x=x0+30+i*(bw+gap)
             if col==ORG or True:
@@ -49,19 +61,31 @@ def fig2(D):
         else:
             x=x0
             for i,p in enumerate(b['parts']):
-                w=p['v']*unit; f.rect(x,y,x+w,y+bh,fill=shades[i]); 
+                w=p['v']*unit
+                fill=('#1A2F7A' if p.get('debt') else shades[i])
+                f.rect(x,y,x+w,y+bh,fill=fill)
+                if p.get('debt'):
+                    f.hatch(x,y,x+w,y+bh,'#C9D4F5',16,3)
                 if i: f.line(x,y,x,y+bh,BG,3)
                 if i==0: f.text(x+w/2,y+bh/2,'1,400',40,'#fff','mm',bold=True)
                 x+=w
             f.text(x+22,y+bh/2,b['label'],46,INK,'lm',bold=True)
-            # legend list below
-            ly=y+bh+20
+            ly=y+bh+16
+            if D.get('debt_legend'):
+                # two swatches
+                f.rect(x0,ly+4,x0+30,ly+34,fill='#1A2F7A'); f.hatch(x0,ly+4,x0+30,ly+34,'#C9D4F5',10,2)
+                f.text(x0+42,ly,'斜線＝クレジットファシリティ（借入枠）',30,'#222')
+                f.rect(x0+620,ly+4,x0+650,ly+34,fill=shades[1])
+                f.text(x0+662,ly,'塗り＝株式調達（シード・プレシード）',30,'#222')
+                ly+=48
             for i,p in enumerate(b['parts']):
-                xx=x0; yy=ly+i*44
-                f.rect(xx,yy+4,xx+30,yy+34,fill=shades[i])
-                f.text(xx+42,yy,p['n']+' '+p['t'],30,'#222')
+                xx=x0; yy=ly+i*38
+                fill=('#1A2F7A' if p.get('debt') else shades[i])
+                f.rect(xx,yy+4,xx+28,yy+32,fill=fill)
+                if p.get('debt'): f.hatch(xx,yy+4,xx+28,yy+32,'#C9D4F5',10,2)
+                f.text(xx+40,yy,p['n']+'　'+p['t'],30,'#222')
         y+=step
-    f.text(70,972,D['calc_note'],30,'#333')
-    f.text(70,1022,D['note'],30,'#333')
+    f.text(70,948,D['calc_note'],28,'#333')
+    f.para(70,986,D['note'],28,1860,'#333',lh=1.25)
     f.source(D['source'])
     return f

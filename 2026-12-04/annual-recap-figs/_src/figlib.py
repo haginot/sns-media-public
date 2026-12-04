@@ -75,6 +75,21 @@ class Fig:
         self.poly(p, fill)
     def circle(self, cx, cy, r, fill=None, outline=None, width=0):
         self.d.ellipse([(cx-r)*S, (cy-r)*S, (cx+r)*S, (cy+r)*S], fill=hexc(fill) if fill else None, outline=hexc(outline) if outline else None, width=int(width*S))
+
+    def hatch(self, x0,y0,x1,y1, color='#fff', step=14, width=2, angle=1):
+        """Diagonal stripes clipped to a rectangle. Call after filling the rect."""
+        from PIL import Image, ImageDraw
+        import math
+        box=[int(x0*S),int(y0*S),int(x1*S),int(y1*S)]
+        w=box[2]-box[0]; h=box[3]-box[1]
+        if w<=0 or h<=0: return
+        layer=Image.new('RGBA',(w,h),(0,0,0,0)); d=ImageDraw.Draw(layer)
+        col=tuple(list(hexc(color))+[255])
+        span=w+h; st=int(step*S)
+        for i in range(-h, w+st, st):
+            d.line([(i,0),(i+h,h)], fill=col, width=int(width*S))
+        self.im.paste(layer, (box[0],box[1]), layer)
+
     def source(self, s, color='#444', y=1082, x=70):
         self.text(x, y, s, 28, color)
     def save(self, path):
