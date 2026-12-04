@@ -2,7 +2,7 @@ import sys, importlib, shutil, os
 sys.path.insert(0,'/workspace/business-posts/annual-2026-recap/figs_work')
 from figlib import load
 ART='/workspace/business-posts/annual-2026-recap/articles'
-MODS={'01':('f01','01-saks-global-ch11'),'02':('f02','02-starbucks-fy28-targets'),'03':('f03','03-compa-series-b'),'04':('f04','04-netflix-wbd-all-cash'),'05':('f05','05-seiyu-trial-conversion'),'06':('f06','06-pizzahut-us-closures'),'07':('f07','07-humand-series-a'),'08':('f08','08-paramount-wbd-merger'),'09':('f09','09-colowide-c-united'),'10':('f10','10-skylark-shinpachi'),'11':('f11','11-paraform-series-b'),'12':('f12','12-sysco-jetro'),'13':('f13','13-seven-i-fy2026'),'14':('f14','14-starbucks-fy26-q2'),'15':('f15','15-sona-series-b'),'16':('f16','16-shell-arc')}
+MODS={'01':('f01','01-saks-global-ch11'),'02':('f02','02-starbucks-fy28-targets'),'03':('f03','03-compa-series-b'),'04':('f04','04-netflix-wbd-all-cash'),'05':('f05','05-seiyu-trial-conversion'),'06':('f06','06-pizzahut-us-closures'),'07':('f07','07-humand-series-a'),'08':('f08','08-paramount-wbd-merger'),'09':('f09','09-colowide-c-united'),'10':('f10','10-skylark-shinpachi'),'11':('f11','11-paraform-series-b'),'12':('f12','12-sysco-jetro'),'13':('f13','13-seven-i-fy2026'),'14':('f14','14-starbucks-fy26-q2'),'15':('f15','15-sona-series-b'),'16':('f16','16-shell-arc'),'17':('f17','17-target-q1'),'18':('f18','18-aeon-midplan'),'19':('f19','19-nextera-dominion'),'20':('f20','20-gamestop-ebay'),'21':('f21','21-yamada-edion'),'22':('f22','22-yum-pizzahut-sale'),'23':('f23','23-kornferry-ams'),'24':('f24','24-spacex-cursor')}
 sel=sys.argv[1:] or list(MODS)
 for k in sel:
     mod,slug=MODS[k]

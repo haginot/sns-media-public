@@ -32,3 +32,8 @@ def _wrap(self, s, size, maxw, bold=False, serif=False):
         lines.append(cur)
     return lines
 Fig.wrap=_wrap
+
+_orig_text = Fig.text
+def _text(self, x, y, s, size, fill='#111', anchor='la', bold=False, serif=False):
+    return _orig_text(self, x, y, s.replace('≒','≈'), size, fill, anchor, bold, serif)
+Fig.text = _text
