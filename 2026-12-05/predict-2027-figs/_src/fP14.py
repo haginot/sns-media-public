@@ -1,0 +1,72 @@
+from sk import *
+SL='P14-new-lease-standard'
+T=dict(bg='#EEECEA',panel='#F7F6F4',ttl='#1C2F3A',ink='#1C2F3A',acc='#3D6B58',hatch='#C9D6CE',r=12,edge='#D0CCC6')
+def deco(f):
+    # accordion-folder folds + ledger binding holes (not directory tabs)
+    f.rect(0,0,28,1125,fill='#3D6B58')
+    for y in range(80,1080,70):
+        f.circle(14,y,6,fill='#EEECEA')
+    for x in range(80,1960,48):
+        f.line(x,8,x+24,8,'#3D6B58',6)
+        f.line(x+24,8,x+24,18,'#3D6B58',2)
+def fig1(D):
+    f=new(SL,D,T,deco)
+    chip(f,80,145,'ASBJの設例',28,T['acc'],'#fff',padx=12,pady=5)
+    # left: PV conversion
+    panel(f,T,80,200,960,820,head='割引前から開始時の負債へ')
+    f.rect(130,280,910,400,fill='#E4EBE7',outline=T['ink'],width=3,r=10)
+    f.text(520,320,'割引前の支払総額',28,T['ink'],'mm')
+    f.text(520,370,'60,000千円',36,T['ink'],'mm',bold=True)
+    f.text(520,440,'借手の追加借入利子率 年8％ で割引',28,T['ink'],'mm')
+    f.line(520,470,520,510,T['ink'],3)
+    f.rect(510,510,530,540,fill=T['ink'])
+    f.rect(130,550,910,760,fill=T['panel'],outline=T['acc'],width=3,r=10)
+    f.text(520,590,'開始時のリース負債・使用権資産',28,T['ink'],'mm')
+    f.text(520,645,'各残高 49,318千円',36,T['ink'],'mm',bold=True)
+    f.text(520,710,'期間全体の利息相当額 10,682千円（筆者計算）',28,T['ink'],'mm')
+    # right: first month
+    panel(f,T,1000,200,1940,820,head='初月の支払いと負債残高')
+    f.rect(1050,280,1890,400,fill=T['panel'],outline=T['ink'],width=3,r=10)
+    f.text(1470,320,'初月支払額',28,T['ink'],'mm')
+    f.text(1470,370,'1,000千円',36,T['ink'],'mm',bold=True)
+    f.line(1470,400,1470,430,T['ink'],3)
+    f.line(1260,430,1680,430,T['ink'],3)
+    f.line(1260,430,1260,450,T['ink'],3)
+    f.line(1680,430,1680,450,T['ink'],3)
+    f.rect(1060,460,1440,600,fill='#E4EBE7',outline=T['ink'],width=2,r=8)
+    f.text(1250,500,'初月利息',28,T['ink'],'mm')
+    f.text(1250,550,'329千円',32,T['ink'],'mm',bold=True)
+    f.rect(1500,460,1880,600,fill='#3D6B58')
+    f.text(1690,500,'初月元本返済',28,'#fff','mm')
+    f.text(1690,550,'671千円',32,'#fff','mm',bold=True)
+    f.text(1690,620,'元本だけが負債を減らす',28,T['ink'],'mm')
+    f.line(1690,650,1690,680,T['acc'],3)
+    f.rect(1680,680,1700,710,fill=T['acc'])
+    f.rect(1050,710,1890,800,fill=T['panel'],outline=T['acc'],width=3,r=10)
+    f.text(1470,755,'初月末の負債残高 48,647千円（筆者計算）',28,T['ink'],'mm',bold=True)
+    foot(f,T,D['notes'],y=860)
+    return f
+def fig2(D):
+    f=new(SL,D,T,deco)
+    f.rect(80,145,980,280,fill=T['panel'],outline=T['ink'],width=3,r=12)
+    f.text(110,180,'原則適用',28,T['ink'],'lt',bold=True)
+    f.text(110,230,'2027年4月1日以後に開始する年度の期首',28,T['ink'],'lt')
+    f.rect(1020,145,1920,280,fill=T['panel'],outline=T['ink'],width=3,r=12)
+    f.text(1050,180,'早期適用（選択）',28,T['ink'],'lt',bold=True)
+    f.text(1050,230,'2025年4月1日以後に開始する年度の期首',28,T['ink'],'lt')
+    chip(f,80,305,'分岐の結果は筆者予想',28,T['acc'],'#fff',padx=12,pady=5)
+    hatchbar(f,80,360,960,700,T['panel'],T['hatch'],edge=T['acc'],r=12)
+    f.text(110,395,'固定賃料の長期契約が多い場合',28,T['ink'],'lt',bold=True)
+    for j,l in enumerate(f.wrap('貸借対照表のリース負債・使用権資産の残高と、支払総額との差が目立つ。比較可能な利益指標の注記を確認する。',28,820)):
+        f.text(110,450+j*36,l,28,T['ink'],'lt')
+    chip(f,110,630,'筆者予想',28,T['acc'],'#fff',padx=10,pady=4)
+    hatchbar(f,1040,360,1920,700,T['panel'],T['hatch'],edge=T['acc'],r=12)
+    f.text(1070,395,'売上連動分が大きく実質固定部分が小さい場合',28,T['ink'],'lt',bold=True)
+    for j,l in enumerate(f.wrap('オンバランスの対象が小さく見えることがある。変動賃料の注記と契約・更新の条件を確認する。',28,820)):
+        f.text(1070,450+j*36,l,28,T['ink'],'lt')
+    chip(f,1070,630,'筆者予想',28,T['acc'],'#fff',padx=10,pady=4)
+    f.rect(80,730,1920,860,fill=T['panel'],outline=T['ink'],width=2,r=10)
+    f.text(110,765,'確認する資料：決算注記（リース負債・使用権資産、変動賃料）と、店舗契約・更新の情報',28,T['ink'],'lt',bold=True)
+    f.text(110,815,'適用時期はいずれも「以後に開始する年度の期首」。',28,T['ink'],'lt')
+    foot(f,T,D['notes'],y=900)
+    return f
