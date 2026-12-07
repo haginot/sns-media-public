@@ -258,14 +258,245 @@ def fig4(D):
     return f
 
 
-def main():
+
+NAVY = '#243A4A'
+
+
+def wrap_center(f, cx, cy, s, size, maxw, fill, bold=False, lh=1.28):
+    lines = f.wrap(s, size, maxw, bold)
+    h = size * lh
+    y0 = cy - (len(lines) - 1) * h / 2
+    for i, line in enumerate(lines):
+        f.text(cx, y0 + i * h, line, size, fill, 'mm', bold)
+    return len(lines)
+
+
+def ring_arrow(f, cx, cy, r, deg0, deg1, fill, width=6, head=16, steps=24):
+    """Clockwise arrow on a circle. 0 deg = top."""
+    def pt(d):
+        rad = math.radians(d - 90)
+        return cx + r * math.cos(rad), cy + r * math.sin(rad)
+    pts = [pt(deg0 + (deg1 - deg0) * i / steps) for i in range(steps + 1)]
+    for i in range(len(pts) - 1):
+        f.line(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], fill, width)
+    f.arrow(pts[-2][0], pts[-2][1], pts[-1][0], pts[-1][1], fill, width, head)
+
+
+def node_box(f, cx, cy, w, h, text, fill, tfill, maxw=None):
+    x0, y0, x1, y1 = cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2
+    f.rect(x0, y0, x1, y1, fill=fill, r=10)
+    wrap_center(f, cx, cy, text, 24, maxw or (w - 24), tfill, bold=True, lh=1.28)
+    return x0, y0, x1, y1
+
+
+def fig5(D):
+    f = Fig(KINARI, *paths()); f.need(*D['check']); deco(f)
+    title(f, D['title'], 22)
+
+    # 1992 start box, upper left
+    f.rect(40, 68, 430, 200, fill=PALE, outline=FOREST, width=3, r=10)
+    wrap_center(f, 235, 110, D['start'], 26, 370, FOREST, bold=True, lh=1.25)
+    # break start_sub at fullwidth slash for two short lines
+    sub = D['start_sub'].replace('／', '／\n')
+    wrap_center(f, 235, 160, sub, 24, 370, INK, bold=False, lh=1.28)
+
+    # cycle
+    cx, cy, R = 820, 368, 198
+    # faint ring (no gradient)
+    f.circle(cx, cy, R, outline=WOOD, width=3)
+
+    n1 = (cx, cy - R)
+    n2 = (cx + R, cy)
+    n3 = (cx, cy + R)
+    n4 = (cx - R, cy)
+
+    # nodes 1-2 forest (運営), 3-4 navy (所有／リート)
+    # manual breaks so compounds (優先売買交渉権, ブランドの型) stay together
+    node_box(f, n1[0], n1[1], 340, 112,
+             '星野リゾートが運営\n（再生・ブランドの型）', FOREST, KINARI, 316)
+    node_box(f, n2[0], n2[1], 300, 118,
+             '売上・GOPが伸びる →\n変動賃料が増える', FOREST, KINARI, 276)
+    node_box(f, n3[0], n3[1], 340, 112,
+             'リートの収益・分配が伸びる\n→ 投資家から資金', NAVY, KINARI, 316)
+    node_box(f, n4[0], n4[1], 340, 136,
+             'リートが新しい物件を取得\n（スポンサーの物件情報・\n優先売買交渉権〔報道〕）', NAVY, KINARI, 316)
+
+    # clockwise arrows on the ring, one-way, bold; skip the boxed cardinals
+    ring_arrow(f, cx, cy, R, 28, 62, FOREST, 6, 16)
+    ring_arrow(f, cx, cy, R, 118, 152, NAVY, 6, 16)
+    ring_arrow(f, cx, cy, R, 208, 242, NAVY, 6, 16)
+    ring_arrow(f, cx, cy, R, 298, 332, FOREST, 6, 16)
+
+    # arrow from start box into the cycle (toward node 1)
+    f.arrow(430, 130, n1[0] - 175, n1[1], FOREST, 5, 16)
+
+    # callout beside node 1 (upper right)
+    f.rect(1174, 64, 1560, 220, fill=PALE, outline=WOOD, width=2, r=10)
+    wrap_center(f, 1374, 142,
+                '再生の実績 →\n金融機関・ファンドから次の受託\n（2001 リゾナーレ八ヶ岳、\n2005 ゴールドマン・サックス）',
+                24, 362, INK, False, 1.26)
+
+    # callout between nodes 2 and 3 (lower right of the cycle)
+    f.rect(1188, 236, 1560, 396, fill=PALE, outline=WOOD, width=2, r=10)
+    wrap_center(f, 1374, 316,
+                '固定賃料が持ち主を守る／\n20年契約・10年改定不可・\n原則解約不可（界 ポロト）',
+                24, 350, INK, False, 1.28)
+
+    # number box, lower right
+    f.rect(1188, 416, 1560, 658, fill=PALE, outline=FOREST, width=3, r=10)
+    wrap_center(f, 1374, 537,
+                'リート 2013年\n6物件・150億円\n→ 2026年4月末\n71物件・2,339億円\n\n運営施設（国内）\n2013年 30 → 2026年10月 76',
+                24, 348, FOREST, True, 1.28)
+
+    f.para(50, 680, D['note'], 24, 1500, GREY, lh=1.28)
+    sources(f, D['source'], 718)
+    return f
+
+
+def icon_own(f, cx, cy, col):
+    s = 13
+    f.poly([(cx - s, cy - 1), (cx, cy - s - 2), (cx + s, cy - 1)], col)
+    f.rect(cx - s + 2, cy - 1, cx + s - 2, cy + s, fill=col)
+    f.rect(cx - 3, cy + 4, cx + 3, cy + s, fill=KINARI)
+
+
+def icon_mgmt(f, cx, cy, col):
+    s = 11
+    for dx in (-11, 11):
+        f.poly([(cx + dx - s + 2, cy - 1), (cx + dx, cy - s - 1), (cx + dx + s - 2, cy - 1)], col)
+        f.rect(cx + dx - s + 4, cy - 1, cx + dx + s - 4, cy + s - 1, fill=col)
+    f.line(cx - 4, cy + 4, cx + 4, cy + 4, col, 3)
+
+
+def icon_lease(f, cx, cy, col):
+    s = 13
+    f.poly([(cx - s, cy - 3), (cx, cy - s - 4), (cx + s, cy - 3)], col)
+    f.rect(cx - s + 2, cy - 3, cx + s - 2, cy + 7, fill=col)
+    f.rect(cx - 7, cy + 10, cx + 7, cy + 16, fill=col)
+
+
+def icon_fc(f, cx, cy, col):
+    # hanging plaque / tag — not a brand mark
+    f.rect(cx - 11, cy - 10, cx + 11, cy + 14, fill=col, r=3)
+    f.circle(cx, cy - 4, 3, fill=KINARI)
+    f.line(cx - 6, cy + 5, cx + 6, cy + 5, KINARI, 2)
+    f.line(cx - 5, cy + 9, cx + 5, cy + 9, KINARI, 2)
+
+
+def fig6(D):
+    f = Fig(KINARI, *paths()); f.need(*D['check']); deco(f)
+    title(f, D['title'], 20)
+
+    x0, x1 = 36, 1564
+    y_head = 58
+    y_table_end = 618
+    stub_w = 268
+    col_w = (x1 - x0 - stub_w) / 4
+    xs = [x0 + stub_w + i * col_w for i in range(5)]
+    head_h = 118
+    row_h = (y_table_end - y_head - head_h) / 5
+
+    col_fill = [FOREST, WOOD, NAVY, GREY]
+    icons = [icon_own, icon_mgmt, icon_lease, icon_fc]
+    # muted body tints: ②④ greyer to mark 一般論／筆者の整理
+    body_bg = [PALE, MIST, PALE, MIST]
+
+    # stub header
+    f.rect(x0, y_head, xs[0], y_head + head_h, fill=FOREST)
+    col_labs = [
+        '①自社所有・自社運営\n（昔の旅館）',
+        '②運営委託\n（マネジメント契約）',
+        '③賃貸借\n（固定＋変動賃料。\n星野リゾート・リートとの契約）',
+        '④フランチャイズ\n（一般論）',
+    ]
+    # column headers
+    for i, lab in enumerate(col_labs):
+        xa, xb = xs[i], xs[i + 1]
+        f.rect(xa, y_head, xb, y_head + head_h, fill=col_fill[i])
+        # icon at the left so 3-line header ③ does not collide with it
+        icons[i](f, xa + 22, y_head + head_h / 2, KINARI)
+        wrap_center(f, (xa + xb) / 2 + 10, y_head + head_h / 2, lab, 24, col_w - 52, KINARI, True, 1.18)
+
+    # rows
+    for r, row in enumerate(D['rows']):
+        ya = y_head + head_h + r * row_h
+        yb = ya + row_h
+        row_heads = [
+            '建物・土地を持つ',
+            '事業の主体\n（売上が立つ先）',
+            '運営会社が受け取る／\n払うもの',
+            '営業の波を主に\nかぶるのは',
+            '星野リゾートでの\n確認状況',
+        ]
+        cell_wraps = [
+            ['運営会社', '持ち主', '持ち主（リート）', '持ち主'],
+            ['運営会社', '持ち主',
+             '運営会社\n（星野リゾートグループの\n賃借人）', '持ち主または運営会社'],
+            ['―', '運営手数料を受け取る', '固定賃料＋変動賃料を払う',
+             'ブランド料などを払う側\n（一般論）'],
+            ['運営会社', '持ち主寄り',
+             '両者で分担\n（固定分は運営側、\n変動分は持ち主側）', '持ち主または運営会社'],
+            ['1992年以前の家業', '星野氏の説明あり\n（条件は非公表）',
+             '開示あり\n（界 ポロトの例）', '本稿の資料では\n確認できず'],
+        ]
+        f.rect(x0, ya, xs[0], yb, fill='#E8E2D6')
+        wrap_center(f, (x0 + xs[0]) / 2, (ya + yb) / 2, row_heads[r], 24, stub_w - 16, INK, True, 1.22)
+        for i, cell in enumerate(cell_wraps[r]):
+            xa, xb = xs[i], xs[i + 1]
+            f.rect(xa, ya, xb, yb, fill=body_bg[i])
+            if i in (1, 3):
+                f.hatch(xa, ya, xb, yb, '#D4CFC4', step=14, width=1)
+            wrap_center(f, (xa + xb) / 2, (ya + yb) / 2, cell, 24, col_w - 16, INK, False, 1.22)
+            f.line(xa, ya, xa, yb, WOOD, 1)
+        f.line(x0, yb, x1, yb, WOOD, 1)
+        f.line(x0, ya, x0, yb, WOOD, 1)
+        f.line(x1, ya, x1, yb, WOOD, 1)
+
+    f.line(x0, y_head, x1, y_head, FOREST, 2)
+    f.line(x0, y_head + head_h, x1, y_head + head_h, FOREST, 2)
+
+    # formula for ③
+    f.rect(36, 628, 1564, 718, fill=PALE, outline=NAVY, width=2, r=8)
+    f.para(50, 640,
+           '変動賃料＝(GOP−8,350.8万円)×81％（2.36億円まで）＋(GOP−2.36億円)×50％（超過分）。\n固定賃料 年7,205.5万円。契約20年・10年改定不可（界 ポロト）',
+           24, 1498, INK, lh=1.28, bold=False)
+
+    f.para(50, 728, D['note'], 24, 1500, GREY, lh=1.28)
+    sources(f, D['source'], 762)
+    return f
+
+
+def contact_sheet(out_jpg, out_png=None):
+    """3x2 of 800x450 tiles = 2400x900, same tile size as the earlier 2x2 sheet."""
+    from PIL import Image as PImage
+    tw, th = 800, 450
+    sheet = PImage.new('RGB', (tw * 3, th * 2), (47, 74, 58))
+    for i in range(6):
+        p = os.path.join(OUT, f'fig{i + 1}.png')
+        im = PImage.open(p).convert('RGB').resize((tw, th), PImage.Resampling.LANCZOS)
+        sheet.paste(im, ((i % 3) * tw, (i // 3) * th))
+    sheet.save(out_jpg, 'JPEG', quality=92, optimize=True)
+    if out_png:
+        sheet.save(out_png, 'PNG', optimize=True)
+    print('built', out_jpg, sheet.size)
+    return sheet
+
+
+def main(only=None):
     os.makedirs(OUT, exist_ok=True)
     D = load()
-    for name, fn in (('fig1', fig1), ('fig2', fig2), ('fig3', fig3), ('fig4', fig4)):
+    jobs = (('fig1', fig1), ('fig2', fig2), ('fig3', fig3), ('fig4', fig4),
+            ('fig5', fig5), ('fig6', fig6))
+    for name, fn in jobs:
+        if only and name not in only:
+            continue
         path = os.path.join(OUT, name + '.png')
         fn(D[name]).save(path)
         print('built', path)
+    contact_sheet(os.path.join(OUT, 'contact_sheet.jpg'),
+                  os.path.join(OUT, 'contact_sheet.png'))
 
 
 if __name__ == '__main__':
-    main()
+    only = [a for a in sys.argv[1:] if a.startswith('fig')]
+    main(only or None)
