@@ -1,0 +1,86 @@
+{
+  "fig1": {
+    "title": "所有と運営の分離（リートを含むお金の流れ）",
+    "source": "星野リゾート・リート投資法人「運用戦略」 https://www.hoshinoresorts-reit.com/ja/features/strategy.html ／星野リゾート採用サイト「経営戦略」 https://hoshinoresorts.com/jp/recruit/strategy/",
+    "quote": "ホテル・旅館事業は、施設を所有する役割と、運営する役割に大きく分けることができます",
+    "check": [
+      "出資：投資口を購入",
+      "建物を貸す",
+      "固定賃料",
+      "変動賃料",
+      "宿泊代金",
+      "分配金",
+      "ホテル・旅館事業は、施設を所有する役割と、運営する役割に大きく分けることができます"
+    ]
+  },
+  "fig2": {
+    "title": "組織の4つの柱と循環",
+    "source": "星野リゾート採用サイト「経営戦略」「キャリア支援制度」 https://hoshinoresorts.com/jp/recruit/strategy/ https://hoshinoresorts.com/jp/recruit/career_path_system/ ／星野リゾート情報システムグループ note https://note.com/hoshino_technote/n/nfe9c27a6cdd1",
+    "center": "現場が考え、改善を続ける",
+    "author": "構成：筆者",
+    "check": [
+      "マルチタスクのサービスチーム",
+      "情報公開",
+      "教科書通りの経営",
+      "立候補制",
+      "本社がない",
+      "役職に特権なし",
+      "現場が考え、改善を続ける",
+      "構成：筆者",
+      "Flatな組織文化"
+    ]
+  },
+  "fig3": {
+    "title": "年表（1914〜2028）と運営施設数の推移",
+    "source": "星野リゾート「歴史」 https://hoshinoresorts.com/jp/aboutus/history/ ／採用サイト「星野リゾートの歩み」 https://hoshinoresorts.com/jp/recruit/history/ ／ニューヨークの発表 https://hoshinoresorts.com/jp/information/uobexxu6n8/",
+    "check": [
+      "1914",
+      "1991",
+      "1992",
+      "2001",
+      "2005",
+      "2011",
+      "2013",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2025",
+      "2028",
+      "開業予定",
+      "37",
+      "国内35",
+      "海外2",
+      "42",
+      "68",
+      "72",
+      "81",
+      "国内76",
+      "海外5",
+      "筆者集計"
+    ]
+  },
+  "fig4": {
+    "title": "リートの保有物件の内訳（借り手別、筆者集計）",
+    "source": "https://www.hoshinoresorts-reit.com/ja/portfolio/list.html ／ https://www.hoshinoresorts-reit.com/ja/ir/transcript.html",
+    "note": "筆者集計：星野リゾート・リート投資法人『ポートフォリオ一覧』（2026年12月5日現在）の取得価格とテナント名称から集計。会社発表の資産規模は2026年4月30日時点で71物件・2,339億円",
+    "check": [
+      "29物件",
+      "約1,637億円",
+      "163,735百万円",
+      "約71％",
+      "41物件",
+      "約663億円",
+      "66,311百万円",
+      "約29％",
+      "70物件",
+      "約2,300億円",
+      "230,046百万円",
+      "71物件",
+      "2,339億円",
+      "筆者集計",
+      "2026年12月5日",
+      "2026年4月30日"
+    ]
+  }
+}
